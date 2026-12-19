@@ -54,7 +54,7 @@ var settingsPages = [...]struct {
 	settingsGeneral: {
 		"常规", theme.IconSettings,
 		[]settingsSearchSection{
-			{"窗口与后台驻留", "常驻导航栏 导航栏 侧边栏 固定 图标栏 展开侧栏 精简图标栏 sidebar nav rail 导航栏样式 关闭主窗口时 关闭应用 保留后台 后台运行 关窗转入托盘 每次询问 最小化到托盘 直接退出 启动时恢复上次会话标签 传输时阻止系统休眠 界面语言 语言 简体中文 English language locale 分屏 keepawake close tray background quit"},
+			{"窗口与后台驻留", "常驻导航栏 导航栏 侧边栏 固定 图标栏 展开侧栏 精简图标栏 sidebar nav rail 导航栏样式 关闭主窗口时 关闭应用 保留后台 后台运行 关窗转入托盘 每次询问 最小化到托盘 直接退出 开机自启 开机自动启动 登录时启动 自启动 autostart startup login 启动时恢复上次会话标签 传输时阻止系统休眠 界面语言 语言 简体中文 English language locale 分屏 keepawake close tray background quit"},
 			{"输入安全与隐私保护", "粘贴多行命令前预览 隐藏界面中的主机地址和用户名 脱敏 演示模式"},
 			{"连接与 SFTP 默认策略", "SSH 心跳保活间隔 断线自动重连 reconnect keepalive NAT 30 秒 60 秒 关闭 SFTP 同名文件冲突 每次询问 覆盖 跳过 conflict"},
 		},
@@ -133,6 +133,7 @@ type settingsScrollPositions struct {
 
 func (c *Controller) OpenSettings() {
 	c.BackdropPreview = false
+	c.SyncLaunchAtLoginState()
 	if !c.SettingsOpen {
 		c.SettingsQuery = ""
 		c.ShowTransfers = false
@@ -155,6 +156,9 @@ func (c *Controller) selectSettingsPage(page int) {
 	}
 	if page != settingsDataSync {
 		c.SyncSettings.clearSyncDrafts()
+	}
+	if page == settingsGeneral {
+		c.SyncLaunchAtLoginState()
 	}
 	c.SettingsPage, c.SettingsQuery = page, ""
 }
@@ -638,6 +642,8 @@ func (c *Controller) renderGeneralSettings(u *ui.Context, sp settingsPalette, ma
 						c.SetCloseBehavior(modes[i])
 					})
 			})
+			switchRow("pref-launch-at-login", trUI("开机自启"), "",
+				c.Prefs.LaunchAtLogin, false, nil, func() { c.SetLaunchAtLogin(!c.Prefs.LaunchAtLogin) })
 			switchRow("pref-restore-tabs", trUI("启动时恢复上次会话标签"), trUI("同时恢复分屏布局"),
 				c.Prefs.RestoreTabsOnLaunch, false, nil, func() {
 					c.Prefs.RestoreTabsOnLaunch = !c.Prefs.RestoreTabsOnLaunch

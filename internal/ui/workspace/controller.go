@@ -312,6 +312,7 @@ type AppPreferences struct {
 	ClipboardClearSec     int                     `json:"clipboard_clear_sec"`
 	MinimizeToTray        bool                    `json:"minimize_to_tray"`
 	CloseBehavior         string                  `json:"close_behavior,omitempty"` // "ask" | "tray" | "quit"
+	LaunchAtLogin         bool                    `json:"launch_at_login,omitempty"`
 	ConfirmMultilinePaste bool                    `json:"confirm_multiline_paste"`
 	KeepAwakeOnTransfer   bool                    `json:"keep_awake_on_transfer"`
 	RestoreTabsOnLaunch   bool                    `json:"restore_tabs_on_launch"`
@@ -480,6 +481,7 @@ type Controller struct {
 	BackdropPreview        bool
 	settingsUpdate         updateCheckResult
 	updaterHooks           *desktopUpdaterHooks
+	autoStartHooks         *desktopAutoStartHooks
 	prefsRevision          uint64
 	prefsReceipt           atomic.Pointer[preferenceReceipt]
 	prefsWrites            chan preferenceWrite

@@ -31,7 +31,7 @@ func TestBackdropPreferencesRoundTrip(t *testing.T) {
 	ctx := context.Background()
 	dir := t.TempDir()
 	c := newBackdropTestController(t, dir)
-	if c.backdropConfig().Mode != theme.BackdropSolid || !c.Prefs.KeepAwakeOnTransfer || c.Prefs.RestoreTabsOnLaunch {
+	if c.backdropConfig().Mode != theme.BackdropSolid || !c.Prefs.KeepAwakeOnTransfer || c.Prefs.RestoreTabsOnLaunch || c.Prefs.LaunchAtLogin {
 		t.Fatalf("unexpected defaults: %+v", c.Prefs)
 	}
 

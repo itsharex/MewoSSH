@@ -9,3 +9,7 @@
 - 登录弹窗打开后才请求认证配置。邮箱验证码的用途为 `register` 或 `login`；发送验证码的极验挑战用途为 `send_code`。系统浏览器回调与轮询在 UI 线程共用一次性消费逻辑，关闭弹窗即取消。OAuth 复用桌面 PKCE。
 - Pro 入口在「数据与同步」和「关于」。打开预览才拉取套餐配额，仅预览价格。原生场景：`settings-auth`、`settings-auth-login`、`settings-sync`、`settings-pro`。
 - 桌面端使用 `assets.RegisterDesktopFonts`，旧版 `RegisterFonts` 兼容需要 SC 别名的调用方。Windows 在首帧前应用已有的 68 MiB 工作集预算，避免隐藏启动时等待渲染；多会话与重负载按 `cmd/mewossh/memory_windows.go` 调整。
+
+## 2026-12-19 开机自启
+
+- 「设置 → 常规 → 窗口与后台驻留」通过 `internal/ui/workspace/autostart.go` 复用 `mygo.App.OpenAtLogin` 与 `SetOpenAtLogin` 接入三平台原生开机自启，默认关闭，不加入跨设备同步白名单；`--smoke-shot` 跳过原生注册，启动与打开设置时按系统真实状态对齐。

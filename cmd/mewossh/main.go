@@ -34,7 +34,7 @@ const (
 	minWindowWidth  = 390
 	minWindowHeight = 520
 	appName         = "MewoSSH"
-	appVersion      = "2.0.13"
+	appVersion      = "2.0.14"
 )
 
 var smokeScenes = []string{"default", "splash", "terminal", "connecting", "hosts", "hosts-large", "split", "dual-split", "keys", "keys-dialog",
@@ -521,6 +521,7 @@ func main() {
 		var stopUpdaterWatch func()
 		if *smokeShotFlag == "" {
 			stopUpdaterWatch = ctrl.AttachNativeUpdater()
+			ctrl.AttachNativeAutoStart()
 			ctrl.InitSystemTray(assets.TrayIconPNG())
 			ctrl.AttachMainWindowGuards(win)
 			ctrl.RefreshSyncStateAsync()

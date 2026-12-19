@@ -1708,4 +1708,11 @@ var englishUI = map[string]string{
 	"共 %d 条 · 第 %d / %d 页": "%d items · Page %d / %d",
 	"第 %d / %d 页":          "Page %d / %d",
 	"没有匹配的进程":              "No matching processes",
+	"开机自启":                 "Launch at login",
+	"已开启开机自启":              "Launch at login enabled",
+	"已关闭开机自启":              "Launch at login disabled",
+	"设置开机自启失败":             "Could not update launch at login",
+	"设置开机自启失败：":            "Could not update launch at login: ",
+	"开机自启需要在 macOS 应用包 (.app) 中运行":       "Launch at login requires the macOS app bundle (.app)",
+	"请在“系统设置 > 通用 > 登录项”中允许 MewoSSH 开机启动": "Allow MewoSSH in System Settings > General > Login Items",
 }
